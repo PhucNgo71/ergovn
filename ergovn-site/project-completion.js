@@ -340,8 +340,10 @@
     const replacement = "/images/wilkhahn-graph-dark-brown.jpg";
     if (image.getAttribute("src") !== replacement) image.setAttribute("src", replacement);
     const title = link.querySelector("strong");
-    if (title && title.textContent !== "High End Conference") {
-      title.textContent = "High End Conference";
+    const vietnamese = document.querySelector(".locale .active")?.textContent.trim().toLowerCase() === "vi";
+    const replacementTitle = vietnamese ? "Nội thất phòng họp" : "High End Conference";
+    if (title && title.textContent !== replacementTitle) {
+      title.textContent = replacementTitle;
     }
     return true;
   }
