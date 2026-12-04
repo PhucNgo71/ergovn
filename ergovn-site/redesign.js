@@ -319,6 +319,9 @@
     const alt = vi ? `${projectName} — ${photoNamesVi[photoName] || photoName}` : selected.alt;
     const hero = pane.querySelector(".completion-photo:first-child");
     const image = hero.querySelector("img");
+    hero.classList.toggle("is-detail-photo", state.index !== 0);
+    // Visible large photos must load immediately, including newly selected projects.
+    if (!pane.hidden && image.loading !== "eager") image.loading = "eager";
     if (image.getAttribute("src") !== selected.src) image.setAttribute("src", selected.src);
     if (image.alt !== alt) image.alt = alt;
     if (hero.dataset.lightboxSrc !== selected.src) hero.dataset.lightboxSrc = selected.src;
@@ -475,3 +478,4 @@
   });
   observer.observe(document.getElementById("root"), { childList: true, subtree: true });
 })();
+
